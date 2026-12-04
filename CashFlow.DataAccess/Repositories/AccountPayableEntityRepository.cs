@@ -231,7 +231,7 @@ namespace CashFlow.DataAccess.Repositories
                             AccountOID = 8, //transfer to ING account
                             RevenueTypeOID = 13, //money transfer oid
                             Description = model.Description,
-                            DueDate = DateTime.Now,
+                            DueDate = model.DueDate,
                             CreatedBy = model.UpdatedBy,
                             CreatedDate = DateTime.Now,
                             AccountValue = model.AccountValue,
