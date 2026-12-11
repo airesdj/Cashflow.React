@@ -91,7 +91,7 @@ export default function ReceivableFilters({
             })
           }
         >
-          <MenuItem value={0}>All expenses</MenuItem>
+          <MenuItem value={0}>All revenues</MenuItem>
           {revenues.map((revenue) => (
             <MenuItem key={revenue.oid} value={revenue.oid}>
               {revenue.name}

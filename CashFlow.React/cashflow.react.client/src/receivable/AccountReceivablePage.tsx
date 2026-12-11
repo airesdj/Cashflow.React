@@ -314,7 +314,7 @@ export default function AccountReceivablePage() {
               <Table
                 size="small"
                 stickyHeader
-                aria-label="Account Receivable expenses"
+                aria-label="Account Receivable revenues"
                 sx={{ minWidth: 760 }}
               >
                 <TableHead>
@@ -337,18 +337,18 @@ export default function AccountReceivablePage() {
                           color: "text.secondary",
                         }}
                       >
-                        No expenses match these filters.
+                        No revenue match these filters.
                       </TableCell>
                     </TableRow>
                   )}
                   {data.items.map((item) => {
-                    const expenseName = data.revenues.find(
+                    const revenueName = data.revenues.find(
                       (revenue) => revenue.oid === item.revenueTypeOID,
                     )?.name;
                     const description =
-                      [expenseName, item.description]
+                      [revenueName, item.description]
                         .filter(Boolean)
-                        .join(" – ") || "Expense";
+                        .join(" – ") || "Revenue";
                     return (
                       <TableRow key={item.oid} hover>
                         <TableCell sx={{ whiteSpace: "nowrap", py: 1.7 }}>
