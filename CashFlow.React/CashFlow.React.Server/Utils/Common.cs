@@ -57,7 +57,7 @@ namespace CashFlow.React.Server.Utils
         }
 
         public static async Task<BalanceModel> GetBalanceDetailsModel(AccountEntityRepository accountRepo, long acccoundoid, long expensetypeoid,
-                                                          long revenuetypeoid, DateTime launchstart, DateTime launchend)
+                                                          long revenuetypeoid, DateTime launchstart, DateTime launchend, long excludexpensetypeoid = 0)
         {
             try
             {
@@ -66,7 +66,7 @@ namespace CashFlow.React.Server.Utils
                 balance_model.PreviousBalance = await accountRepo.GetAccountPreviousBalance(acccoundoid, launchstart);
                 balance_model.FinalBalance = await accountRepo.GetAccountFinalBalance(acccoundoid, launchend);
 
-                var total = await accountRepo.GetAccountTotalForPeriod(acccoundoid, 0, expensetypeoid, revenuetypeoid, launchstart, launchend);
+                var total = await accountRepo.GetAccountTotalForPeriod(acccoundoid, excludexpensetypeoid, expensetypeoid, revenuetypeoid, launchstart, launchend);
 
                 balance_model.TotalExpenses = total.Item1;
                 balance_model.TotalRevenues = total.Item2;

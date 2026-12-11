@@ -69,7 +69,7 @@ namespace CashFlow.React.Server.Controllers
                 var expenseFilter = Convert.ToInt16(excludeExpenseTypeOID);
                 var list = await cashRepo.Get(accountFilter, expenseFilter, fromDate, toDate);
                 var items = list.Item1.OrderByDescending(x => x.DueDate).ThenBy(x => x.Payday).ToArray();
-                var balance = await Common.GetBalanceDetailsModel(accountRepo, accountFilter, expenseFilter, 0, fromDate, toDate);
+                var balance = await Common.GetBalanceDetailsModel(accountRepo, accountFilter, 0, 0, fromDate, toDate, expenseFilter);
 
                 var pagedItems = items.ToPagedList(page ?? 1, Common.TOTAL_ITEMS_PER_PAGE);
 
