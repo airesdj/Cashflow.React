@@ -71,7 +71,8 @@ namespace CashFlow.React.Server.Controllers
                 {
                     CurrencyType = group.Key,
                     TotalBalance = group.Where(x => x.OID != 6).Sum(x => x.Balance),
-                    TotalRevenue = group.Where(x => x.OID != 5 && x.OID != 6).Sum(x => x.TotalRevenue)
+                    TotalRevenue = group.Where(x => x.OID != 5 && x.OID != 6).Sum(x => x.TotalRevenue),
+                    TotalRentalIncome = group.Where(x => x.OID != 6).Sum(x => x.TotalRentalIncome)
                 }).ToList();
                 var months = Enumerable.Range(0, 12).Select(index => currentMonth.AddMonths(-index)).Select(date => new
                 {
@@ -81,7 +82,7 @@ namespace CashFlow.React.Server.Controllers
 
                 return Ok(new
                 {
-                    AccountBalanceList = balances.Where(x => !x.Name.Contains("INACTIVE")),
+                    AccountBalanceList = balances.Where(x => !x.Name.Contains("INACTIVE")).ToArray(),
                     AccountPayableOfTheDayList = dailyPayments,
                     ExpenseTotalList = fixedExpenses.Select((item, index) =>
                                                             {

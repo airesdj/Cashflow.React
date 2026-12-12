@@ -84,4 +84,27 @@
         PreviousWeek = 4,
         PreviousMonth = 5
     }
+
+    public enum AccountType
+    {
+        CBA = 1,
+        SMSF = 6,
+        ST_GEORGE = 7,
+        ING = 8
+    }
+
+    public enum RentalIncomeType
+    {
+        WA = 16,
+        VIC = 19,
+        QLD = 23
+    }
+
+    public enum RevenueType
+    {
+        InfosignSupper = 20,
+        TaskSupper = 25,
+        Mechanix365Super = 21
+    }
 }
+

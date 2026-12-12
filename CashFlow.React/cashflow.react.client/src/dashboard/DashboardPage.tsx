@@ -142,11 +142,20 @@ return (
                               Payment
                             </TableCell>
                             <TableCell align="right">
-                              Total Revenue
+                              Rental
                               <br />
-                              (Monthly)
+                              Income
                             </TableCell>
-                            <TableCell align="right">Current Balance</TableCell>
+                            <TableCell align="right">
+                              Total
+                              <br />
+                              Revenue
+                            </TableCell>
+                            <TableCell align="right">
+                                Current
+                                <br />
+                                Balance
+                            </TableCell>
                           </TableRow>
                         </TableHead>
 
@@ -175,6 +184,7 @@ return (
                                     fontSize: '.82rem',
                                     py: 1.8,
                                     minWidth: 160,
+                                    maxWidth: 290,
                                   }}
                                 >
                                   {account.name}
@@ -186,6 +196,10 @@ return (
 
                                 <TableCell align="right" sx={numberCell}>
                                   {money(account.totalRevenueMarys, currency)}
+                                </TableCell>
+
+                                <TableCell align="right" sx={numberCell}>
+                                  {money(account.totalRentalIncome, currency)}
                                 </TableCell>
 
                                 <TableCell align="right" sx={numberCell}>
@@ -224,6 +238,10 @@ return (
 
                               <TableCell align="right" sx={numberCell}>
                                 T O T A L · {total.currencyType}
+                              </TableCell>
+
+                              <TableCell align="right" sx={numberCell}>
+                                {money(total.totalRentalIncome, total.currencyType)}
                               </TableCell>
 
                               <TableCell align="right" sx={numberCell}>

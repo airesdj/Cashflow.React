@@ -1,6 +1,6 @@
 export type AccountBalance = {
   oid: number; name: string; currencyType: string; balance: number;
-  totalRevenue: number; totalRevenueAires: number; totalRevenueMarys: number;
+  totalRevenue: number; totalRevenueAires: number; totalRevenueMarys: number; totalRentalIncome: number;
 };
 export type ExpenseTotal = { oid: number; name: string; estimatedValue: number };
 export type Payable = {
@@ -8,7 +8,7 @@ export type Payable = {
   expenseTypeOID: number; payday: string | null; accountValue: number;
 };
 export type AccountTotal = {
-  currencyType: string; totalBalance: number; totalRevenue: number;
+  currencyType: string; totalBalance: number; totalRevenue: number; totalRentalIncome: number;
 };
 export type DashboardData = {
   accountBalanceList: AccountBalance[];

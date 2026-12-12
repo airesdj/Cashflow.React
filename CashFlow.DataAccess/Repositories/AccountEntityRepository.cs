@@ -1,4 +1,5 @@
-﻿using CashFlow.Core.DTO;
+﻿using CashFlow.Core.Classes;
+using CashFlow.Core.DTO;
 using CashFlow.Core.Models;
 using CashFlow.DataAccess.Entities;
 using CashFlow.DataAccess.Repositories.Base;
@@ -64,8 +65,9 @@ namespace CashFlow.DataAccess.Repositories
                 {
                     item.Balance = await GetAccountPreviousBalance(item.OID, dtto.AddDays(1), true);
                     item.TotalRevenue = await GetAccountTotalRevenueForPeriod(item.OID, dtfrom, dtto);
-                    item.TotalRevenueAires = await GetTotalAccountReneueAiresPayment(item.OID, dtfrom, dtto);
-                    item.TotalRevenueMarys = await GetTotalAccountReneueMarysPayment(item.OID, dtfrom, dtto);
+                    item.TotalRentalIncome = await GetTotalAccountRevenueByRentalIncome(item.OID, dtfrom, dtto);
+                    item.TotalRevenueAires = await GetTotalAccountRevenueAiresPayment(item.OID, dtfrom, dtto);
+                    item.TotalRevenueMarys = await GetTotalAccountRevenueMarysPayment(item.OID, dtfrom, dtto);
                 }
 
                 return list;
@@ -262,7 +264,7 @@ namespace CashFlow.DataAccess.Repositories
             return balance;
         }
 
-        public async Task<decimal> GetTotalAccountReneueAiresPayment(long oid, DateTime from, DateTime to)
+        public async Task<decimal> GetTotalAccountRevenueByRentalIncome(long oid, DateTime from, DateTime to)
         {
             decimal total_receivable = 0;
 
@@ -272,7 +274,15 @@ namespace CashFlow.DataAccess.Repositories
             strQuery.Append(" FROM account_receivable");
             strQuery.Append($" WHERE AccountOID = {oid} ");
             strQuery.Append($" AND DueDate >= '{from.ToString("yyyy-MM-dd")}' AND DueDate <= '{to.ToString("yyyy-MM-dd")}'");
-            strQuery.Append(" AND RevenueTypeOID = 12 ");
+            if (oid == (int)AccountType.ST_GEORGE || oid == (int)AccountType.CBA)
+                strQuery.Append($" AND RevenueTypeOID in ({(int)RentalIncomeType.WA}) ");
+            else if (oid == (int)AccountType.SMSF)
+                strQuery.Append($" AND RevenueTypeOID in ({(int)RentalIncomeType.VIC}) ");
+            else if (oid == (int)AccountType.ING)
+                strQuery.Append($" AND RevenueTypeOID in ({(int)RentalIncomeType.QLD}) ");
+            else
+                strQuery.Append($" AND RevenueTypeOID = 0 ");
+
             try
             {
                 total_receivable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString())
@@ -286,7 +296,8 @@ namespace CashFlow.DataAccess.Repositories
             return total_receivable;
         }
 
-        public async Task<decimal> GetTotalAccountReneueMarysPayment(long oid, DateTime from, DateTime to)
+
+        public async Task<decimal> GetTotalAccountRevenueAiresPayment(long oid, DateTime from, DateTime to)
         {
             decimal total_receivable = 0;
 
@@ -296,7 +307,37 @@ namespace CashFlow.DataAccess.Repositories
             strQuery.Append(" FROM account_receivable");
             strQuery.Append($" WHERE AccountOID = {oid} ");
             strQuery.Append($" AND DueDate >= '{from.ToString("yyyy-MM-dd")}' AND DueDate <= '{to.ToString("yyyy-MM-dd")}'");
-            strQuery.Append(" AND RevenueTypeOID = 1 ");
+            if (oid == (int)AccountType.SMSF)
+                strQuery.Append($" AND RevenueTypeOID in ({(int)RevenueType.InfosignSupper}, {(int)RevenueType.TaskSupper}) ");
+            else
+                strQuery.Append(" AND RevenueTypeOID = 12 ");
+            try
+            {
+                total_receivable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString())
+                            .Select(q => q.Total).FirstOrDefaultAsync();
+            }
+            catch { total_receivable = 0; }
+
+            strQuery.Clear();
+            strQuery = null!;
+
+            return total_receivable;
+        }
+
+        public async Task<decimal> GetTotalAccountRevenueMarysPayment(long oid, DateTime from, DateTime to)
+        {
+            decimal total_receivable = 0;
+
+            StringBuilder strQuery = new StringBuilder();
+
+            strQuery.Append(" SELECT IFNULL(SUM(AccountValue), 0) as total");
+            strQuery.Append(" FROM account_receivable");
+            strQuery.Append($" WHERE AccountOID = {oid} ");
+            strQuery.Append($" AND DueDate >= '{from.ToString("yyyy-MM-dd")}' AND DueDate <= '{to.ToString("yyyy-MM-dd")}'");
+            if (oid == (int)AccountType.SMSF)
+                strQuery.Append($" AND RevenueTypeOID in ({(int)RevenueType.Mechanix365Super}) ");
+            else
+                strQuery.Append(" AND RevenueTypeOID = 1 ");
             try
             {
                 total_receivable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString())

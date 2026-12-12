@@ -12,6 +12,7 @@
         public string CurrencyType { get; set; } = null!;
         public decimal Balance { get; set; }
         public decimal TotalRevenue { get; set; }
+        public decimal TotalRentalIncome { get; set; }
         public decimal TotalRevenueAires { get; set; }
         public decimal TotalRevenueMarys { get; set; }
     }
