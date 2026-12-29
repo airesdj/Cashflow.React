@@ -122,6 +122,29 @@ namespace CashFlow.DataAccess.Repositories
                     });
                 }
 
+                if (model.SuperWithLaunch > 0)
+                {
+                    DateTime now = DateTime.Now;
+
+                    int daysUntilWednesday = ((int)DayOfWeek.Wednesday - (int)now.DayOfWeek + 7) % 7;
+
+                    if (daysUntilWednesday == 0) daysUntilWednesday = 7;
+
+                    DateTime nextWednesday = now.AddDays(daysUntilWednesday);
+
+                    _context.accountsreceivable.Add(new AccountReceivableEntity()
+                    {
+                        AccountOID = 6, //create super to SMSF account
+                        RevenueTypeOID = model.RevenueTypeOID == 12 ? 25 : 21, //Aires super or Marys super
+                        Description = null,
+                        DueDate = nextWednesday.Date,
+                        CreatedBy = model.CreatedBy,
+                        CreatedDate = DateTime.Now,
+                        AccountValue = model.SuperWithLaunch,
+                        Payday = null
+                    });
+                }
+
                 await _context.SaveChangesAsync();
                 id = item.OID;
 

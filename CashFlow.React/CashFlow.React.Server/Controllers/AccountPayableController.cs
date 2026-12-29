@@ -72,7 +72,7 @@ namespace CashFlow.React.Server.Controllers
                 var expenseFilter = Convert.ToInt16(expenseTypeOID);
                 var items = (await accountRepo.GetAccountList(accountFilter, expenseFilter, fromDate, toDate))
                                         .OrderByDescending(x => x.DueDate).ThenBy(x => x.OID).ToList();
-                var balance = await Common.GetBalanceDetailsModel(onlyaccountRepo, accountFilter, expenseFilter, 0, fromDate, toDate);
+                var balance = await Common.GetBalanceDetailsModel(onlyaccountRepo, accountFilter, expenseFilter, 0, fromDate, toDate, 0, true);
                 return Ok(new
                 {
                     items,

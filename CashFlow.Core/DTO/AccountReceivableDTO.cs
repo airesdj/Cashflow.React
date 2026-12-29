@@ -28,5 +28,7 @@ namespace CashFlow.Core.DTO
 
         [NotMapped]
         public bool PaymentWithLaunch { get; set; }
+        [NotMapped]
+        public decimal SuperWithLaunch { get; set; } = 0;
     }
 }

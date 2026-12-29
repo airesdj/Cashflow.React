@@ -237,7 +237,7 @@ namespace CashFlow.DataAccess.Repositories
 
             try
             {
-                total_payable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString(), launch_date.ToString("yyyy-MM-dd"), oid)
+                total_payable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString(), launch_date.ToString("yyyy-MM-dd 00:00:00"), oid)
                                     .Select(q => q.Total).FirstOrDefaultAsync();
             }
             catch { total_payable = 0; }
@@ -248,6 +248,7 @@ namespace CashFlow.DataAccess.Repositories
             strQuery.Append(" FROM account_receivable");
             strQuery.Append(" WHERE AccountOID = @p0 ");
             strQuery.Append(" AND DueDate < @p1");
+            strQuery.Append(" AND PayDay IS NOT NULL");
             decimal total_receivable = 0;
             try
             {
@@ -351,7 +352,7 @@ namespace CashFlow.DataAccess.Repositories
             return total_receivable;
         }
 
-        public async Task<decimal> GetAccountFinalBalance(long oid, DateTime launch_date)
+        public async Task<decimal> GetAccountFinalBalance(long oid, DateTime launch_date, bool AddingOnlyPaidRevenue = false)
         {
             decimal balance = 0;
 
@@ -375,6 +376,10 @@ namespace CashFlow.DataAccess.Repositories
             strQuery.Append(" FROM account_receivable");
             strQuery.Append($" WHERE DueDate <= '{launch_date.ToString("yyyy-MM-dd")}'");
             strQuery.Append($" AND AccountOID = {oid} ");
+
+            if (AddingOnlyPaidRevenue)
+                strQuery.Append($" AND PayDay IS NOT NULL ");
+
             decimal total_receivable = 0;
             try
             {
@@ -424,6 +429,7 @@ namespace CashFlow.DataAccess.Repositories
                 strQuery.Append($" AND RevenueTypeOID != {expensetypetoexcludeoid + 1} ");
             if (revenuetypeoid > 0)
                 strQuery.Append($" AND RevenueTypeOID = {revenuetypeoid} ");
+
             try
             {
                 total_receivable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString())

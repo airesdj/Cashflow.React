@@ -71,7 +71,7 @@ namespace CashFlow.React.Server.Controllers
                 var revenueFilter = Convert.ToInt16(revenueTypeOID);
                 var items = (await accountRepo.GetAccountList(accountFilter, revenueFilter, fromDate, toDate))
                                             .OrderByDescending(x => x.DueDate).ThenBy(x => x.OID).ToList();
-                var balance = await Common.GetBalanceDetailsModel(onlyaccountRepo, accountFilter, 0, revenueFilter, fromDate, toDate);
+                var balance = await Common.GetBalanceDetailsModel(onlyaccountRepo, accountFilter, 0, revenueFilter, fromDate, toDate, 0, true);
                 return Ok(new
                 {
                     items,
@@ -207,7 +207,7 @@ namespace CashFlow.React.Server.Controllers
             return await LaunchPayment(input.AccountOID,
                                  Common.RECEIVABLE_MARY_PAYMENT_OID,
                                  AppConfig.Settings_ReceivableMarysPaymentValue,
-                                 "Marys");
+                                 "Marys", null, AppConfig.Settings_ReceivableMarysSuperValue);
         }, write: true);
 
 
@@ -219,7 +219,7 @@ namespace CashFlow.React.Server.Controllers
             return await LaunchPayment(8, //ING
                                  Common.RECEIVABLE_AIRES_PAYMENT_OID,
                                  AppConfig.Settings_ReceivableAiresPaymentValue,
-                                 "Aires");
+                                 "Aires", null, AppConfig.Settings_ReceivableAiresSuperValue);
         }, write: true);
 
 
@@ -236,7 +236,7 @@ namespace CashFlow.React.Server.Controllers
 
 
         private Task<IActionResult> LaunchPayment(long accountOID, int revenueTypeOID, decimal paymentValue, string type, 
-                                                  string? description = null) => Execute(async () =>
+                                                  string? description = null, decimal superValue = 0) => Execute(async () =>
         {
             var now = Common.LocalNow;
 
@@ -249,7 +249,8 @@ namespace CashFlow.React.Server.Controllers
                 Description = description!,
                 AccountOID = accountOID,
                 CreatedBy = User.Identity!.Name!,
-                CreatedDate = now
+                CreatedDate = now,
+                SuperWithLaunch = superValue
             };
 
             if (await accountRepo.Add(modelRequest, type) == 0) return StatusCode(500, new { message = $"{type}' payment was not added." });

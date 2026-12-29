@@ -75,13 +75,13 @@ namespace CashFlow.DataAccess.Repositories
                 if (expensetypeoid == 0)
                 {
                     accounts = await _context.accountspayable.AsNoTracking()
-                                       .Where(x => x.AccountOID == acccoundoid && x.DueDate >= start && x.DueDate <= end)
+                                       .Where(x => x.AccountOID == acccoundoid && x.DueDate.Date >= start && x.DueDate.Date <= end)
                                        .ToArrayAsync();
                 }
                 else
                 {
                     accounts = await _context.accountspayable.AsNoTracking()
-                                       .Where(x => x.AccountOID == acccoundoid && x.ExpenseTypeOID == expensetypeoid && x.DueDate >= start && x.DueDate <= end)
+                                       .Where(x => x.AccountOID == acccoundoid && x.ExpenseTypeOID == expensetypeoid && x.DueDate.Date >= start && x.DueDate.Date <= end)
                                        .ToArrayAsync();
                 }
 

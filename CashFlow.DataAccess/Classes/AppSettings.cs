@@ -9,6 +9,8 @@ namespace CashFlow.DataAccess.Classes
         public string ReceivableAiresPaymentValue { get; set; } = string.Empty;
         public string ReceivableAiresWeeklyPaymentValue { get; set; } = string.Empty;
         public string ReceivableMarysPaymentValue { get; set; } = string.Empty;
+        public string ReceivableMarysSuperValue { get; set; } = string.Empty;
+        public string ReceivableAiresSuperValue { get; set; } = string.Empty;
     }
 
     public class ConnectionStringSettings
@@ -53,6 +55,8 @@ namespace CashFlow.DataAccess.Classes
         public static decimal Settings_ReceivableAiresPaymentValue => Convert.ToDecimal(_settings.ReceivableAiresPaymentValue);
         public static decimal Settings_ReceivableAiresWeeklyPaymentValue => Convert.ToDecimal(_settings.ReceivableAiresWeeklyPaymentValue);
         public static decimal Settings_ReceivableMarysPaymentValue => Convert.ToDecimal(_settings.ReceivableMarysPaymentValue);
+        public static decimal Settings_ReceivableMarysSuperValue => Convert.ToDecimal(_settings.ReceivableMarysSuperValue);
+        public static decimal Settings_ReceivableAiresSuperValue => Convert.ToDecimal(_settings.ReceivableAiresSuperValue);
 
         private static string GetStringConnection(string dbName)
         {
