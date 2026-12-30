@@ -312,6 +312,7 @@ namespace CashFlow.DataAccess.Repositories
                 strQuery.Append($" AND RevenueTypeOID in ({(int)RevenueType.InfosignSupper}, {(int)RevenueType.TaskSupper}) ");
             else
                 strQuery.Append(" AND RevenueTypeOID = 12 ");
+            strQuery.Append(" AND PayDay IS NOT NULL");
             try
             {
                 total_receivable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString())
@@ -339,6 +340,7 @@ namespace CashFlow.DataAccess.Repositories
                 strQuery.Append($" AND RevenueTypeOID in ({(int)RevenueType.Mechanix365Super}) ");
             else
                 strQuery.Append(" AND RevenueTypeOID = 1 ");
+            strQuery.Append(" AND PayDay IS NOT NULL");
             try
             {
                 total_receivable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString())
