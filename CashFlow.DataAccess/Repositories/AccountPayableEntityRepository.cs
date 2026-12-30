@@ -229,8 +229,8 @@ namespace CashFlow.DataAccess.Repositories
                         _context.accountsreceivable.Add(new AccountReceivableEntity()
                         {
                             AccountOID = 8, //transfer to ING account
-                            RevenueTypeOID = 13, //money transfer oid
-                            Description = model.Description,
+                            RevenueTypeOID = 28, //money transfer - travel oid
+                            Description = null,
                             DueDate = model.DueDate,
                             CreatedBy = model.UpdatedBy,
                             CreatedDate = DateTime.Now,

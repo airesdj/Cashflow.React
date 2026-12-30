@@ -454,7 +454,7 @@ namespace CashFlow.DataAccess.Repositories
             strQuery.Append(" FROM account_receivable");
             strQuery.Append($" WHERE DueDate >= '{launch_start.ToString("yyyy-MM-dd")}' AND DueDate <= '{launch_end.ToString("yyyy-MM-dd")}'");
             strQuery.Append($" AND AccountOID = {oid} ");
-            strQuery.Append($" AND RevenueTypeOID NOT IN (13,18,27) ");
+            strQuery.Append($" AND RevenueTypeOID NOT IN (13,18,27,28) ");
             try
             {
                 total_receivable = await _context.Database.SqlQueryRaw<QueryResultModel>(strQuery.ToString())
